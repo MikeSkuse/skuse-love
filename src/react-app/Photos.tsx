@@ -84,6 +84,7 @@ export default function Photos() {
     } catch { if (request === cameraRequest.current) { stopCamera(); setCameraError('Camera unavailable. Check camera permission or use Add Photos.'); } }
   }
   async function capture() {
+    setCameraError('');
     const request = cameraRequest.current;
     const video = videoRef.current;
     if (!video?.videoWidth || !video.videoHeight) { setCameraError('The camera is not ready yet. Please try again.'); return; }
@@ -102,7 +103,14 @@ export default function Photos() {
   function chooseFiles(selected: FileList | null) {
     if (!selected?.length) return;
     const next = Array.from(selected);
-    if (next.length > 10 || next.some(file => !allowedTypes.includes(file.type) || file.size > 8_000_000 || file.size < 12)) {
+    const oversized = next.filter(file => file.size > 8_000_000);
+    if (oversized.length) {
+      setFiles([]);
+      setMessage(oversized.length === 1 ? `${oversized[0].name} is too large. Photos must be 8 MB or less. Please choose a smaller photo.` : `${oversized.length} photos are too large. Each photo must be 8 MB or less. Please choose smaller photos.`);
+      return;
+    }
+    if (next.length > 10 || next.some(file => !allowedTypes.includes(file.type) || file.size < 12)) {
+      setFiles([]);
       setMessage('Choose up to 10 JPEG, PNG or WebP photos, each under 8 MB.'); return;
     }
     setFiles(next); setMessage('');
