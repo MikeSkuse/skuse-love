@@ -30,7 +30,7 @@ function useCurrentEvent(stage?:string) {
   return currentEvent(stage,now);
 }
 function Header({title,eyebrow='MIKE & ANNA'}:{title:string,eyebrow?:string}) { return <header className="page-header"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><div className="ornament" aria-hidden="true">✦ <span>✧</span> ✦</div></header> }
-function Video(){return <><Header title="Video"/><p className="intro">Thank you for celebrating our big day with us</p><video className="wedding-video" controls controlsList="nodownload" playsInline preload="metadata" aria-label="Wedding video"><source src="https://r2.skuse.pics/WeddingPhotos.mp4" type="video/mp4"/>Your browser does not support video playback.</video></>}
+function Video(){return <><Header title="Video"/><p className="intro">Thank you for celebrating our big day with us</p><video className="wedding-video" controls controlsList="nodownload" playsInline preload="metadata" aria-label="Wedding video"><source src="https://r2.skuse.pics/WeddingPhotos01.mp4" type="video/mp4"/>Your browser does not support video playback.</video></>}
 function CardLink({to,icon,title,sub}:{to:string,icon:string,title:string,sub?:string}) {return <Link className="shortcut" to={to}><span className="shortcut-icon"><Icon name={icon}/></span><span><strong>{title}</strong>{sub && <small>{sub}</small>}</span><span className="arrow">›</span></Link>}
 const weddingTasks = [
   ['flowers', 'Make lego flowers'],
